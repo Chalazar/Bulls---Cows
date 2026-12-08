@@ -26,10 +26,10 @@ def herni_cislo() -> str:
     min_cisla = 10 ** (DELKA_CISLA - 1)
     max_cisla = (10 ** DELKA_CISLA) - 1
     while True:
-        herni_cislo = random.randint(min_cisla, max_cisla)
-        if (len(set(str(herni_cislo)))) == DELKA_CISLA:
+        vygenerovane_herni_cislo = random.randint(min_cisla, max_cisla)
+        if (len(set(str(vygenerovane_herni_cislo)))) == DELKA_CISLA:
             break
-    return str(herni_cislo)
+    return str(vygenerovane_herni_cislo)
 
 
 def uzivatel_cislo() -> str:
@@ -58,8 +58,7 @@ def uzivatel_cislo() -> str:
         if len(set(vstup_uzivatele)) != DELKA_CISLA:
             print(f"The number contains duplicate digits\n{text_zkus_znovu}")
             continue
-        else:
-            break
+        break
     return vstup_uzivatele
 
 
