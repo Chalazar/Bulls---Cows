@@ -117,9 +117,9 @@ def herni_smycka() -> int:
             pocet_pokusu += 1
         else:
             konec = time.time()
-            odhady_text = "quesse" if pocet_pokusu == 1 else "quesses"
+            odhady_text = "guess" if pocet_pokusu == 1 else "guesses"
             print(f"{ROZDELENI_TEXTU}\n>>> {zadane_uziv_cislo}\n"
-                  f"Correct, you've quessed the right number\n"
+                  f"Correct, you've guessed the right number\n"
                   f"in {pocet_pokusu} {odhady_text}!\n{ROZDELENI_TEXTU}\n"
                   f"That's amazing!\n"
                   f"Your game took {round(konec - start, 1)}"
@@ -143,7 +143,7 @@ def hra_spusteni() -> None:
             seznam_pokusu.append(pocet_pokusu)
             continue
         if play_again == "n":
-            print("Ending the game - number of quesses per game",
+            print("Ending the game - number of guesses per game",
                   seznam_pokusu)
             break
         else:
