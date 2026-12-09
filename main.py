@@ -50,7 +50,7 @@ def uzivatel_cislo() -> str:
             print(f"The number is too long\n{text_zkus_znovu}")
             continue
         if len(vstup_uzivatele) < DELKA_CISLA:
-            print(f"The number is to short\n{text_zkus_znovu}")
+            print(f"The number is too short\n{text_zkus_znovu}")
             continue
         if (vstup_uzivatele[0]) == "0":
             print(f"The number must not start with zero\n{text_zkus_znovu}")
@@ -62,24 +62,28 @@ def uzivatel_cislo() -> str:
     return vstup_uzivatele
 
 
-def kontrola_bulls_cows(herni_cislo, uzivatelovo_cislo) -> tuple[int, int]:
+def kontrola_bulls_cows(herni_cislo: str,
+                        uzivatelovo_cislo: str) -> tuple[int, int]:
     """Spočítá bulls, cows pro tip hráče.
+
+    Args:
+        herni_cislo (str): Tajné herní číslo.
+        uzivatelovo_cislo (str): Funkční uživatelovo číslo
+
     Returns:
         tuple[int, int]: počet bulls a cows
     """
-    while True:
-        bull = 0
-        cow = 0
-        for hra_bull, uzivatel_bull in zip(herni_cislo, uzivatelovo_cislo):
-            if hra_bull == uzivatel_bull:
-                bull += 1
-        for uzivatel_cow in uzivatelovo_cislo:
-            if uzivatel_cow in herni_cislo:
-                cow += 1
-        return bull, (cow - bull)
+    bull = 0
+    cow = 0
+    for hra_bull, uzivatel_bull in zip(herni_cislo, uzivatelovo_cislo):
+        if hra_bull == uzivatel_bull:
+            bull += 1
+        elif hra_bull in uzivatelovo_cislo:
+            cow += 1
+    return bull, cow
 
 
-def vypis_bulls_cows(bull, cow) -> tuple[str, str]:
+def vypis_bulls_cows(bull: int, cow: int) -> tuple[str, str]:
     """Vrací text bull/s a cow/s podle počtu
     Returns:
         tuple[str, str]: tvar v jednotném, nebo množném čísle
@@ -89,10 +93,10 @@ def vypis_bulls_cows(bull, cow) -> tuple[str, str]:
     return bull_text, cow_text
 
 
-def herni_smycka() -> tuple[None, int]:
+def herni_smycka() -> int:
     """Vyhodnocení hry dokud uživatel nezadá správné číslo
     Returns:
-        tuple [None, int]: Průběh hry a pocet pokusů
+        int: počet pokusů uhodnutí herního čísla
     """
     start = time.time()
     pocet_pokusu = 1
@@ -104,8 +108,8 @@ def herni_smycka() -> tuple[None, int]:
     bull_text, cow_text = vypis_bulls_cows(bull_pocet, cow_pocet)
     while True:
         if bull_pocet != DELKA_CISLA:
-            result = print(f"{ROZDELENI_TEXTU}\n>>> {zadane_uziv_cislo}\n"
-                           f"{bull_pocet} {bull_text}, {cow_pocet} {cow_text}")
+            print(f"{ROZDELENI_TEXTU}\n>>> {zadane_uziv_cislo}\n"
+                  f"{bull_pocet} {bull_text}, {cow_pocet} {cow_text}")
             zadane_uziv_cislo = uzivatel_cislo()
             bull_pocet, cow_pocet = kontrola_bulls_cows(tajne_herni_cislo,
                                                         zadane_uziv_cislo)
@@ -113,14 +117,15 @@ def herni_smycka() -> tuple[None, int]:
             pocet_pokusu += 1
         else:
             konec = time.time()
-            result = print(f"{ROZDELENI_TEXTU}\n>>> {zadane_uziv_cislo}\n"
-                            f"Correct, you've guessed the right number\n"
-                            f"in {pocet_pokusu} guesses!\n{ROZDELENI_TEXTU}\n"
-                            f"That's amazing!\n"
-                            f"Your game took {round(konec - start, 1)}"
-                            "seconds.")
+            odhady_text = "quesse" if pocet_pokusu == 1 else "quesses"
+            print(f"{ROZDELENI_TEXTU}\n>>> {zadane_uziv_cislo}\n"
+                  f"Correct, you've quessed the right number\n"
+                  f"in {pocet_pokusu} {odhady_text}!\n{ROZDELENI_TEXTU}\n"
+                  f"That's amazing!\n"
+                  f"Your game took {round(konec - start, 1)}"
+                  " seconds.")
             break
-    return result, pocet_pokusu
+    return pocet_pokusu
 
 
 def hra_spusteni() -> None:
@@ -128,17 +133,18 @@ def hra_spusteni() -> None:
     nebo ukončit.
     """
     seznam_pokusu = []
-    _, b = herni_smycka()
-    seznam_pokusu.append(b)
+    pocet_pokusu = herni_smycka()
+    seznam_pokusu.append(pocet_pokusu)
     while True:
-        play_again = input("Do you want to play again? Press 'y'"
-                           "to continue, or 'n' to quit: ")
-        if play_again.lower().strip() == "y":
-            _, b = herni_smycka()
-            seznam_pokusu.append(b)
+        play_again = (input("Do you want to play again? Press 'y' "
+                            "to continue, or 'n' to quit: ").lower().strip())
+        if play_again == "y":
+            pocet_pokusu = herni_smycka()
+            seznam_pokusu.append(pocet_pokusu)
             continue
-        if play_again.lower().strip() == "n":
-            print("Ending the game-number of quesses per game", seznam_pokusu)
+        if play_again == "n":
+            print("Ending the game - number of quesses per game",
+                  seznam_pokusu)
             break
         else:
             print("You must enter n/y")
